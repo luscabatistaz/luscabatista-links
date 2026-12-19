@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build & caches
+dist/
+.vite/
+*.tsbuildinfo
+
+# Vercel & local env
+.vercel
+.env*
+
+# macOS / Editor
+.DS_Store
+*.log

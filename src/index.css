@@ -1,0 +1,237 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+/* Proportional editorial scaling for true 4K displays (3840x2160) */
+@media (min-width: 2600px) and (min-height: 1500px) {
+  html {
+    font-size: 26px;
+  }
+}
+
+html,
+body,
+#root {
+  background-color: #0C0C0C;
+  color: #D7E2EA;
+  font-family: 'Kanit', sans-serif;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.hero-heading {
+  background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Monumental desktop headline sized so Lusca's 3D head overlaps cleanly on top of it */
+.hero-title-desktop {
+  font-size: clamp(6.5rem, min(16.6vw, 31vh), 34rem);
+}
+
+.surprise-btn {
+  box-shadow: 0 10px 30px -10px rgba(163, 255, 18, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.surprise-btn:hover {
+  box-shadow: 0 14px 36px -8px rgba(163, 255, 18, 0.55);
+}
+
+/* Custom cursor hiding for fine pointers only (desktop mouse/trackpad) */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Fine film grain overlay */
+.studio-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Click ripple effect */
+@keyframes cursorRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.9);
+    opacity: 0;
+  }
+}
+
+.cursor-ripple-active {
+  animation: cursorRipple 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Physical shockwave ring expanding behind 3D head */
+@keyframes shockwaveExpand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.45);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(5.2);
+    opacity: 0;
+  }
+}
+
+.shockwave-ring {
+  animation: shockwaveExpand 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Party Mode pulsing lime grid */
+@keyframes partyGridPulse {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+.party-grid-pulse {
+  animation: partyGridPulse 0.48s ease-in-out infinite;
+}
+
+/* Living Portrait responsive layout — bold overlap on top of HI, I'M LUSCA across every screen */
+.hero-portrait-wrap {
+  position: absolute;
+  left: 50%;
+  top: 37%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  width: clamp(250px, 38vh, 305px);
+  touch-action: pan-y;
+}
+
+@media (min-width: 480px) {
+  .hero-portrait-wrap {
+    width: clamp(290px, 42vh, 360px);
+    top: 38%;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-portrait-wrap {
+    width: clamp(410px, 57vh, 38vw);
+    top: 45.5%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-portrait-wrap {
+    width: clamp(460px, 61vh, 36vw);
+    top: 45.5%;
+  }
+}
+
+@media (min-width: 2600px) and (min-height: 1500px) {
+  .hero-portrait-wrap {
+    width: clamp(840px, 60vh, 34vw);
+    top: 45.5%;
+  }
+}
+
+.hero-portrait-inner {
+  position: relative;
+  transition: transform 0.6s ease-in-out;
+  will-change: transform;
+}
+
+.hero-portrait-inner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+#faceGl {
+  position: absolute;
+  left: -35%;
+  top: -35%;
+  width: 170%;
+  height: 170%;
+  pointer-events: none;
+}
+
+#faceProps {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#faceFly,
+#faceHand {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.2s;
+  transform: translate(-50%, -50%);
+}
+
+#faceFly {
+  width: 6%;
+  fill: #111;
+}
+
+#faceFly .wing {
+  fill: rgba(220, 235, 255, 0.7);
+  transform-origin: 16px 15px;
+  animation: flap 0.05s linear infinite alternate;
+}
+
+#faceFly .wing.r {
+  animation-direction: alternate-reverse;
+}
+
+@keyframes flap {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+
+#faceHand {
+  width: 11%;
+  fill: #fff;
+  stroke: #0c0c0c;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+#faceHand .grab {
+  display: none;
+}
+
+#faceHand.shut .open {
+  display: none;
+}
+
+#faceHand.shut .grab {
+  display: block;
+}
